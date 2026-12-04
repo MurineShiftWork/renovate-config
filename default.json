@@ -10,6 +10,7 @@
   "platformAutomerge": false,
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
+  "pre-commit": { "enabled": true },
   "labels": ["dependencies"],
   "packageRules": [
     {
@@ -49,8 +50,8 @@
       "automerge": false
     },
     {
-      "description": "GitHub Actions versions and runner labels (ubuntu-26.04 to the next): one monthly 'workflows' PR per repo, merged by hand (a new runner image can break CI); ci commits, so no release",
-      "matchManagers": ["github-actions"],
+      "description": "GitHub Actions versions, runner labels (ubuntu-26.04 to the next) and pre-commit hook revs: one monthly 'workflows' PR per repo, merged by hand (a new runner image or hook can break CI); ci commits, so no release",
+      "matchManagers": ["github-actions", "pre-commit"],
       "enabled": true,
       "groupName": "workflows",
       "schedule": ["before 6am on the first day of the month"],
