@@ -23,7 +23,9 @@ Each repo keeps a one-line `renovate.json`:
 The policy: opens PRs only in the Monday-before-6am window, batches non-major MSW
 updates into one auto-merged PR (`rangeStrategy: bump` raises `>=` floors), waits a
 3-day stability window, keeps majors manual, and ignores everything outside the MSW
-ecosystem (third-party libs, GitHub Actions, the Python runtime). Auth is a token
+ecosystem (third-party libs, the Python runtime). GitHub Actions versions, runner
+labels (`ubuntu-26.04`) and pre-commit hook revs come as one monthly `workflows` PR per
+repo, merged by hand. Auth is a token
 from the CI GitHub App, whose PRs trigger CI + versioning (the built-in token's do not).
 
 Per-repo caller `.github/workflows/renovate.yml`:
