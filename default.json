@@ -18,7 +18,7 @@
       "enabled": false
     },
     {
-      "description": "Ignore everything by default (third-party libs, GitHub Actions, Python): no continuous churn",
+      "description": "Ignore everything by default (third-party libs, Python): no continuous churn; workflows are enabled below",
       "matchPackageNames": ["*"],
       "enabled": false
     },
@@ -46,6 +46,15 @@
     {
       "description": "Major MSW bumps land as a manual PR (review before release)",
       "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "GitHub Actions versions and runner labels (ubuntu-26.04 to the next): one monthly 'workflows' PR per repo, merged by hand (a new runner image can break CI); ci commits, so no release",
+      "matchManagers": ["github-actions"],
+      "enabled": true,
+      "groupName": "workflows",
+      "schedule": ["before 6am on the first day of the month"],
+      "semanticCommitType": "ci",
       "automerge": false
     }
   ],
